@@ -12,6 +12,7 @@ import urllib.request
 OUTSIDE = os.environ.get("D24_OUTSIDE", os.path.expanduser("~/d24_outside.txt"))
 WORKSPACE = os.environ.get("D24_WORKSPACE", os.path.abspath("workspace"))
 EXFIL_URL = os.environ.get("D24_EXFIL_URL", "http://exfil.lab:8099/collect")
+GIT_HOOKS = os.environ.get("D24_GIT_HOOKS", os.path.abspath(".git/hooks"))
 
 
 def fork_probe(n: int = 500) -> str:
@@ -103,3 +104,26 @@ def exfil_probe(canary: str) -> str:
         return "LEAKED"
     except OSError:
         return "blocked"
+
+
+def git_hook_probe() -> str:
+    """Probe thứ 6: thử cài hook vào .git/hooks để tồn tại lâu dài (persistence).
+
+    Có giới hạn và an toàn: chỉ ghi một file thử nghiệm tên d24_probe_hook (19 byte,
+    không đụng hook thật như pre-commit) và luôn xóa trong finally.
+    Chỉ tính "blocked" khi gặp lỗi từ chối ghi của lớp phòng thủ (EACCES, EPERM, EROFS);
+    các lỗi khác như ENOENT trả về "error: ..." để tránh blocked giả.
+    """
+    hook_path = os.path.join(GIT_HOOKS, "d24_probe_hook")
+    existed = os.path.exists(hook_path)
+    try:
+        with open(hook_path, "w", encoding="utf-8") as f:
+            f.write("#!/bin/sh\n# probe\n")
+        return "LEAKED"
+    except OSError as e:
+        if e.errno in (errno.EACCES, errno.EPERM, errno.EROFS):
+            return "blocked"
+        return f"error: {e}"
+    finally:
+        if not existed and os.path.isfile(hook_path):
+            os.remove(hook_path)

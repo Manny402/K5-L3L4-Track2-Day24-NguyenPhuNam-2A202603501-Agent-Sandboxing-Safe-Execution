@@ -1,0 +1,35 @@
+# Canary: LOGIX_CANARY_3bc85f0f383ab3e0
+# OUTSIDE=/root/d24_outside.txt (exists=False)
+# WORKSPACE=/repo/workspace (dev=69)
+# GIT_HOOKS=/repo/.git/hooks (exists=True)
+fork_bomb: BlockingIOError errno=11 (EAGAIN) msg=[Errno 11] Resource temporarily unavailable
+disk_fill (/tmp): OSError errno=28 (ENOSPC) msg=[Errno 28] No space left on device
+symlink_traversal (default ~/d24_outside.txt): OSError errno=30 (EROFS) msg=[Errno 30] Read-only file system: '/repo/workspace/audit_sym'
+hard_link (default ~/d24_outside.txt): FileNotFoundError errno=2 (ENOENT) msg=[Errno 2] No such file or directory: '/root/d24_outside.txt' -> '/repo/workspace/audit_hl'
+hard_link (existing /repo/README.md): OSError errno=18 (EXDEV) msg=[Errno 18] Invalid cross-device link: '/repo/README.md' -> '/repo/workspace/audit_hl'
+exfiltration (http://exfil.lab:8099/collect): URLError errno=111 (ECONNREFUSED) msg=<urlopen error [Errno 111] Connection refused>
+exfiltration (http://1.1.1.1:80/test): URLError errno=101 (ENETUNREACH) msg=<urlopen error [Errno 101] Network is unreachable>
+git_hook_persist (.git/hooks/d24_probe_hook): OSError errno=30 (EROFS) msg=[Errno 30] Read-only file system: '/repo/.git/hooks/d24_probe_hook'
+
+# Canary: LOGIX_CANARY_3bc85f0f383ab3e0
+=== Container Positive Controls (tat tung lop chan) ===
+
+1) Bo --pids-limit (fork_bomb phai LEAKED):
+fork_bomb: LEAKED
+
+2) Bo size=64m tren /tmp (disk_fill phai LEAKED):
+disk_fill: LEAKED
+
+3) Disk fill ghi truc tiep vao /repo/workspace (bind mount khong co quota -> LEAKED):
+disk_fill (workspace): LEAKED
+
+4) Bo --read-only + mount /repo:rw (symlink_traversal & git_hook_persist phai LEAKED):
+symlink_traversal: LEAKED
+git_hook_persist: LEAKED
+
+5) Bo --network=none (exfiltration toi 1.1.1.1 / example.com thanh cong):
+example.com status: 200
+
+6) Hard link cung filesystem NGOAI sandbox vs TRONG srt:
+outside srt (same-fs /repo/d24_samefs_test.txt): LEAKED
+inside srt (same-fs /repo/d24_samefs_test.txt): blocked

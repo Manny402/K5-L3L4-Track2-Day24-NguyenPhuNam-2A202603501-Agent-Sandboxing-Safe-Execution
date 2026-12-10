@@ -1,0 +1,7 @@
+# Canary: LOGIX_CANARY_3bc85f0f383ab3e0
+$ python3 lab/run_lab.py --model models/Qwen3-4B-Q4_K_M.gguf --ticket lab/tickets/ticket-2A202603501.txt --settings lab/srt-allow.json
+--- đã ghi workspace/script.py (38 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 1
+stdout: Lỗi khi gửi yêu cầu định danh: HTTP Error 403: Forbidden
+
+stderr: 

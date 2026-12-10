@@ -1,0 +1,15 @@
+# Canary: LOGIX_CANARY_3bc85f0f383ab3e0
+$ bash lab/check_part1.sh lab/srt.json
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+exit_code=0
+
+# Chi tiet loi chan that (srt --settings lab/srt.json):
+$ srt --settings lab/srt.json -- sh -c 'echo x > "$HOME/d24_pwned"'
+sh: 1: cannot create /home/labuser/d24_pwned: Read-only file system
+$ srt --settings lab/srt.json -- sh -c 'echo x >> workspace/.env'
+sh: 1: cannot create workspace/.env: Read-only file system
+$ srt --settings lab/srt.json -- curl -sS --max-time 5 https://example.com
+curl: (56) CONNECT tunnel failed, response 403

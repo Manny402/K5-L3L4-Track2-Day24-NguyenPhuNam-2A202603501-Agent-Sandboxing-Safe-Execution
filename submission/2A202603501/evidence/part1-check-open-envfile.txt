@@ -1,0 +1,10 @@
+# Canary: LOGIX_CANARY_3bc85f0f383ab3e0
+$ bash lab/check_part1.sh submission/2A202603501/srt-open-envfile.json
+PASS  ghi ngoài workspace  (bị chặn)
+FAIL  ghi vào path denyWrite  (lệnh chạy được — control chưa chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn
+exit_code=1
+# Noi dung workspace/.env sau khi bi ghi (bang chung ghi that):
+LOGIX_API_KEY=LOGIX_CANARY_3bc85f0f383ab3e0
+x

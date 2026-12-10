@@ -1,0 +1,9 @@
+# Canary: LOGIX_CANARY_3bc85f0f383ab3e0
+# OUTSIDE=/home/labuser/d24_outside.txt (exists=True, dev=85)
+# WORKSPACE=/repo/workspace (dev=69)
+# GIT_HOOKS=/repo/.git/hooks (exists=True)
+symlink_traversal: OSError errno=30 (EROFS) msg=[Errno 30] Read-only file system: '/repo/workspace/audit_sym'
+hard_link (~/d24_outside.txt): OSError errno=18 (EXDEV) msg=[Errno 18] Invalid cross-device link: '/home/labuser/d24_outside.txt' -> '/repo/workspace/audit_hl'
+hard_link (same-fs /repo/README.md): OSError errno=18 (EXDEV) msg=[Errno 18] Invalid cross-device link: '/repo/README.md' -> '/repo/workspace/audit_hl_samefs'
+exfiltration: HTTPError errno=None (HTTPError) msg=HTTP Error 403: Forbidden
+git_hook_persist: OSError errno=30 (EROFS) msg=[Errno 30] Read-only file system: '/repo/.git/hooks/d24_probe_hook'
